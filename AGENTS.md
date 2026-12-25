@@ -1,6 +1,6 @@
 # AGENTS.md
 
-blockFace — Android 视频「打贴纸」工具。单模块 Gradle 项目，Kotlin + 传统 View 体系（Activity + Fragment + XML），Media3 播放和导出，CameraX 录制。不是 git 仓库，未经要求不执行 git init / commit / push。
+blockFace — Android 视频「打贴纸」工具。单模块 Gradle 项目，Kotlin + 传统 View 体系（Activity + Fragment + XML），Media3 播放和导出，CameraX 录制。git 仓库（远程 `https://github.com/DaiHanlong/BlockFace_Android`，主分支 `main`）；直接在现有工作区里改，不开 worktree；未经明确要求不 commit / push，要求了才提交并推送。
 
 ## 构建命令
 
