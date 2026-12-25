@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#F5B544</color>
+    <!-- 覆盖层中间卡片的底色：比窗口背景略亮的深色 -->
+    <color name="overlay_card">#1E1E24</color>
+
+    <!-- 编辑页的裁剪时间轴：缩略图带的底色（没有缩略图的地方就是它）、保留区间之外的遮罩、播放头、把手中段的横线 -->
+    <color name="trim_track">#2A2A31</color>
+    <color name="trim_shade">#99000000</color>
+    <color name="trim_playhead">#F5B544</color>
+    <color name="trim_handle_mark">#61000000</color>
+
+    <!-- 相机页录制中的红：录制提示的红点、录制按钮的底色 -->
+    <color name="camera_record_red">#D32F2F</color>
+</resources>

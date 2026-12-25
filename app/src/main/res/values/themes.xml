@@ -1,0 +1,29 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!--
+      固定深色主题：看视频时背景和画面融为一体，贴纸更醒目。品牌色是琥珀黄，不做动态取色。
+      windowLight*=false 让状态栏/导航栏用浅色图标。
+    -->
+    <style name="Theme.BlockFace" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#F5B544</item>
+        <item name="colorOnPrimary">#2B1D00</item>
+        <item name="colorPrimaryContainer">#5A4200</item>
+        <item name="colorOnPrimaryContainer">#FFDF9E</item>
+        <item name="colorSecondary">#D7C4FF</item>
+        <item name="colorOnSecondary">#33205A</item>
+        <item name="colorSecondaryContainer">#4A3872</item>
+        <item name="colorOnSecondaryContainer">#EBDCFF</item>
+        <!-- 近黑的窗口和表面 -->
+        <item name="android:windowBackground">#0F0F12</item>
+        <item name="colorSurface">#141418</item>
+        <item name="colorOnSurface">#E6E1E5</item>
+        <item name="colorSurfaceVariant">#47464E</item>
+        <item name="colorOnSurfaceVariant">#C8C5D0</item>
+        <item name="colorOutline">#918F9A</item>
+        <!-- 钉死系统栏底色为窗口深色（同 LongGeMusic：部分 ROM 会按主题色给状态栏上色） -->
+        <item name="android:statusBarColor">#0F0F12</item>
+        <item name="android:navigationBarColor">#0F0F12</item>
+        <!-- minSdk 26：windowLightNavigationBar 需 27+，26 设备上未知属性会被忽略，所以只对 lint 标注一下 -->
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+    </style>
+</resources>

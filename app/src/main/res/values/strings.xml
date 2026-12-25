@@ -1,0 +1,60 @@
+<resources>
+    <string name="app_name">blockFace</string>
+
+    <!-- 首页 -->
+    <string name="home_hint">在视频画面上放图片贴纸，挡住不想让人看到的地方</string>
+    <string name="home_import_video">导入视频</string>
+    <string name="home_camera">相机录制</string>
+
+    <!-- 编辑页 -->
+    <string name="editor_play">播放</string>
+    <string name="editor_time">%1$s / %2$s</string>
+    <string name="editor_add_sticker">添加贴纸</string>
+    <string name="editor_play_failed">无法播放这个视频，换一个试试</string>
+    <!-- 给无障碍服务读的：裁剪时间轴能做什么 -->
+    <string name="editor_trim_range">裁剪时间轴。拖动两端裁掉头尾，拖动琥珀色的线定位</string>
+    <!-- 一键遮挡人脸 -->
+    <string name="editor_cover_faces">遮挡人脸</string>
+    <!-- 点「遮挡人脸」之后先弹选贴纸的面板，这是它的标题 -->
+    <string name="cover_pick_sticker">用哪个贴纸遮挡人脸</string>
+    <string name="face_scan_processing">正在检测人脸…</string>
+    <string name="face_scan_no_faces">没有检测到人脸</string>
+    <string name="face_scan_frames_failed">读不出这个视频的画面，没法检测人脸</string>
+    <string name="face_scan_detector_failed">这台手机上人脸检测用不了</string>
+    <string name="face_scan_some_skipped">贴纸最多只能放 %1$d 张，有 %2$d 张脸没贴上</string>
+
+    <!-- 贴纸选择器 -->
+    <string name="picker_title">选择贴纸</string>
+    <string name="picker_from_gallery">从相册选图</string>
+    <string name="sticker_limit_reached">最多只能放 %1$d 张贴纸</string>
+    <string name="sticker_import_failed">这张图片无法使用，换一张试试</string>
+
+    <!-- 导出（编辑页和相机页的录后补画共用） -->
+    <string name="export">导出</string>
+    <string name="export_processing">正在导出…</string>
+    <string name="export_cancel">取消</string>
+    <string name="export_close">关闭</string>
+    <string name="export_open">打开</string>
+    <string name="export_saved">已保存到 %1$s</string>
+    <string name="export_failed">导出失败，请重试</string>
+    <string name="export_failed_unsupported">这个视频的格式在这台设备上不支持导出（HDR 视频需要 Android 10 及以上）</string>
+
+    <!-- 相机页 -->
+    <string name="camera_record">开始录制</string>
+    <string name="camera_stop">停止录制</string>
+    <string name="camera_switch">切换摄像头</string>
+    <!-- 录制正常结束时的两条提示：直接出成片的，和还要录后补画的。第一条不带文件名：vivo 的 Toast 最多两行，带上就被截成省略号 -->
+    <string name="camera_record_saved">已停止录制，已保存到 Movies/blockFace</string>
+    <string name="camera_stopped_processing">已停止录制，正在处理</string>
+    <string name="camera_processing">正在处理录制的视频…</string>
+    <string name="camera_permission_needed">需要相机权限才能录制。请到系统设置里允许「相机」</string>
+    <string name="camera_open_settings">去设置</string>
+    <string name="camera_mic_denied">没有麦克风权限，录出来的视频没有声音</string>
+    <string name="camera_error_record">录制失败，请重试</string>
+    <string name="camera_error_storage">存储空间不足，录制失败</string>
+    <string name="camera_error_bind">无法启动相机，请重试</string>
+    <!-- 相机页遮挡人脸 -->
+    <string name="camera_cover_change">换贴纸</string>
+    <string name="camera_cover_disable">关闭遮挡</string>
+    <string name="camera_cover_fallback_hint">实时遮挡在这台手机上不可用，录完后会自动补上</string>
+</resources>

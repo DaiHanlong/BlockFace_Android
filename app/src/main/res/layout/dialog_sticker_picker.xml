@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 贴纸选择器（BottomSheetDialog 的内容）：标题（「添加贴纸」和「遮挡人脸」各用各的，代码里设）+ 内置贴纸网格（代码里填）+ 从相册选图 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/picker_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/picker_title"
+        android:textAppearance="?attr/textAppearanceTitleMedium" />
+
+    <GridLayout
+        android:id="@+id/sticker_grid"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_pick_image"
+        style="?attr/materialButtonOutlinedStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/picker_from_gallery"
+        app:icon="@drawable/ic_add" />
+
+</LinearLayout>

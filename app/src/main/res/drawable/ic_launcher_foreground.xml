@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 启动图标前景：琥珀底上一个白色圆角方块脸（block face）。只占中间 66dp 的安全区 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M46,36 h16 a10,10 0 0 1 10,10 v16 a10,10 0 0 1 -10,10 h-16 a10,10 0 0 1 -10,-10 v-16 a10,10 0 0 1 10,-10 z" />
+    <path
+        android:fillColor="#2B1D00"
+        android:pathData="M48,47 a3,3 0 0 1 0,6 a3,3 0 0 1 0,-6 z" />
+    <path
+        android:fillColor="#2B1D00"
+        android:pathData="M60,47 a3,3 0 0 1 0,6 a3,3 0 0 1 0,-6 z" />
+    <path
+        android:pathData="M48,60 Q54,66 60,60"
+        android:strokeWidth="2.5"
+        android:strokeColor="#2B1D00"
+        android:strokeLineCap="round" />
+</vector>

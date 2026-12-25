@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  只在 debug 包里有的东西。现在只有相机三路流探针 ProbeActivity：给另一台手机试「预览 + 录制 + 人脸分析」能不能同时绑上用，
+  怎么启动、结果怎么看，见 AGENTS.md 的「相机三路流探针」。release 包里没有这一段。
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+
+        <!-- 导出是为了能用 adb shell am start 直接启动它 -->
+        <activity
+            android:name=".ProbeActivity"
+            android:exported="true" />
+
+    </application>
+
+</manifest>

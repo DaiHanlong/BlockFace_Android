@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 内置贴纸：笑脸 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFCC33"
+        android:pathData="M54,4 a50,50 0 0 1 0,100 a50,50 0 0 1 0,-100 z" />
+    <path
+        android:fillColor="#4E342E"
+        android:pathData="M36,32 a6,6 0 0 1 0,12 a6,6 0 0 1 0,-12 z" />
+    <path
+        android:fillColor="#4E342E"
+        android:pathData="M72,32 a6,6 0 0 1 0,12 a6,6 0 0 1 0,-12 z" />
+    <path
+        android:pathData="M30,66 Q54,92 78,66"
+        android:strokeWidth="7"
+        android:strokeColor="#4E342E"
+        android:strokeLineCap="round" />
+</vector>

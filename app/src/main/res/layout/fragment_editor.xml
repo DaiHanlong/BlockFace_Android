@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  导入编辑页：画面（上面）+ 播放控制条和裁剪时间轴（画面框外面，不挡画面）+ 添加贴纸 / 导出。
+  根布局用 FrameLayout 是为了让导出覆盖层浮在所有内容之上，而不是在纵向布局里占位置。
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- 画面区：FrameBox 按视频宽高比在这块里居中，剩下的地方是背景 -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <com.blockface.app.ui.editor.FrameBox
+                android:id="@+id/frame_box"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center">
+
+                <!--
+                  use_controller=false：关掉自带的控制条，用下面的播放控制条。resize_mode 默认 fit。
+                  surface_type=texture_view：默认的 SurfaceView 在应用切到后台时表面会被销毁，
+                  视频暂停或播完时播放器不会往新表面上重绘，回来就是一片黑（比如去相册选完贴纸回来），
+                  用户看不到视频就没法摆贴纸。TextureView 在这个过程中不销毁，最后一帧会保留。
+                -->
+                <androidx.media3.ui.PlayerView
+                    android:id="@+id/player_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:surface_type="texture_view"
+                    app:use_controller="false" />
+
+                <!-- 贴纸层排在 PlayerView 之后，在画面之上，先收到触摸 -->
+                <com.blockface.app.ui.editor.StickerLayerView
+                    android:id="@+id/sticker_layer"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+            </com.blockface.app.ui.editor.FrameBox>
+
+            <!-- 播放失败时的提示，盖在画面区上 -->
+            <TextView
+                android:id="@+id/play_error"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_error_tip"
+                android:padding="12dp"
+                android:text="@string/editor_play_failed"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="@android:color/white"
+                android:visibility="gone" />
+
+        </FrameLayout>
+
+        <!-- 播放控制条：播放按钮 + 时间（当前播放位置 / 保留时长） -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingEnd="16dp">
+
+            <ImageButton
+                android:id="@+id/btn_play"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/editor_play"
+                android:src="@drawable/ic_play"
+                app:tint="?attr/colorOnSurface" />
+
+            <TextView
+                android:id="@+id/time_text"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="end"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="?attr/colorOnSurfaceVariant" />
+
+        </LinearLayout>
+
+        <!--
+          裁剪时间轴：整段视频的缩略图，拖两端的把手裁掉头尾，拖琥珀色的线定位。
+          左右不留外边距：把手离屏幕边缘近，全屏手势下 View 自己会把这块区域从系统手势里让出来。
+        -->
+        <com.blockface.app.ui.editor.TrimRangeView
+            android:id="@+id/trim_range"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:contentDescription="@string/editor_trim_range"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp" />
+
+        <!-- 添加贴纸 / 遮挡人脸 / 导出。间距用 8dp：三个按钮要在 320dp 宽的屏幕上也放得下 -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_margin="12dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_add_sticker"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/editor_add_sticker"
+                app:icon="@drawable/ic_add" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_cover_faces"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="@string/editor_cover_faces" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_export"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="@string/export" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- 处理中覆盖层：导出、检测人脸共用。进度 + 取消，或者一条结果信息（打开 / 关闭） -->
+    <include
+        android:id="@+id/overlay_export"
+        layout="@layout/overlay_processing"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</FrameLayout>

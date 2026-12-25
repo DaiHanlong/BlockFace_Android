@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 内置贴纸：马赛克。108×108 的正方形，6×6 的灰色格子（上下左右相邻的格子颜色都不同），不透明，用来挡脸 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#8E8E8E"
+        android:pathData="M0,0h18v18h-18z M90,0h18v18h-18z M54,18h18v18h-18z M18,36h18v18h-18z M72,36h18v18h-18z M36,54h18v18h-18z M0,72h18v18h-18z M90,72h18v18h-18z M54,90h18v18h-18z" />
+    <path
+        android:fillColor="#5E5E5E"
+        android:pathData="M18,0h18v18h-18z M72,0h18v18h-18z M36,18h18v18h-18z M0,36h18v18h-18z M90,36h18v18h-18z M54,54h18v18h-18z M36,72h18v18h-18z M72,72h18v18h-18z M0,90h18v18h-18z" />
+    <path
+        android:fillColor="#B4B4B4"
+        android:pathData="M36,0h18v18h-18z M0,18h18v18h-18z M90,18h18v18h-18z M54,36h18v18h-18z M18,54h18v18h-18z M72,54h18v18h-18z M54,72h18v18h-18z M18,90h18v18h-18z M90,90h18v18h-18z" />
+    <path
+        android:fillColor="#747474"
+        android:pathData="M54,0h18v18h-18z M18,18h18v18h-18z M72,18h18v18h-18z M36,36h18v18h-18z M0,54h18v18h-18z M90,54h18v18h-18z M18,72h18v18h-18z M36,90h18v18h-18z M72,90h18v18h-18z" />
+</vector>

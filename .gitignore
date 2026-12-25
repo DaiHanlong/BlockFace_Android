@@ -1,0 +1,23 @@
+# Gradle
+.gradle/
+build/
+app/build/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.kotlin/
+.zcode/
+
+# 本机环境（SDK 路径等）
+local.properties
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 原生构建中间产物
+.cxx/
+.externalNativeBuild/
+captures/

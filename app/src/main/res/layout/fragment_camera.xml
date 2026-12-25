@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  相机页：画面（PreviewView + 贴纸层，叠在 FrameBox 里）+ 录制提示 + 权限引导 + 添加贴纸 / 录制 / 切换摄像头。
+  根布局用 FrameLayout 是为了让「处理中」覆盖层浮在所有内容之上。keepScreenOn：录制期间画面常亮。
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:keepScreenOn="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- 画面区：FrameBox 按预览流的宽高比在这块里居中（默认 9:16） -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <com.blockface.app.ui.editor.FrameBox
+                android:id="@+id/frame_box"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center">
+
+                <!-- scaleType 默认就是 fillCenter -->
+                <androidx.camera.view.PreviewView
+                    android:id="@+id/preview_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <!-- 贴纸层在预览之上，先收到触摸 -->
+                <com.blockface.app.ui.editor.StickerLayerView
+                    android:id="@+id/sticker_layer"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+            </com.blockface.app.ui.editor.FrameBox>
+
+            <!--
+              录制提示：红点 + 已录时长，浮在画面上方居中。只显示、不接收触摸（没有 clickable），
+              摸到它等于摸到下面的贴纸层
+            -->
+            <LinearLayout
+                android:id="@+id/record_hint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_record_hint"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="4dp"
+                android:visibility="gone">
+
+                <View
+                    android:id="@+id/record_dot"
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:background="@drawable/dot_record" />
+
+                <!-- tnum：数字等宽，秒数走动时这块提示的宽度不变 -->
+                <TextView
+                    android:id="@+id/record_time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:fontFeatureSettings="tnum"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="@android:color/white" />
+            </LinearLayout>
+
+            <!-- 相机权限没给时的引导 -->
+            <LinearLayout
+                android:id="@+id/permission_guide"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="24dp"
+                android:background="@drawable/bg_overlay_card"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:maxWidth="280dp"
+                    android:text="@string/camera_permission_needed"
+                    android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_open_settings"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/camera_open_settings" />
+
+            </LinearLayout>
+
+        </FrameLayout>
+
+        <!--
+          遮挡人脸：点一下用默认贴纸（马赛克）开启，再点关闭；开启后旁边出现「换贴纸」，
+          点开和编辑页一样的贴纸面板（内置或相册图）。录制中禁用，避免中途换绑定
+        -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingTop="8dp"
+            android:paddingBottom="2dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_cover_face"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="40dp"
+                android:text="@string/editor_cover_faces" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_cover_pick"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:minHeight="40dp"
+                android:text="@string/camera_cover_change"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
+        <!-- 实时遮挡不可用、只能录后补画时说明一下 -->
+        <TextView
+            android:id="@+id/cover_hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="2dp"
+            android:text="@string/camera_cover_fallback_hint"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:visibility="gone" />
+
+        <!-- 麦克风权限没给时的提示 -->
+        <TextView
+            android:id="@+id/mic_hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="@string/camera_mic_denied"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:visibility="gone" />
+
+        <!--
+          添加贴纸 / 录制 / 切换摄像头：照系统相机的排法，两头是只有图标的按钮，中间是宽度固定的录制按钮。
+          三个按钮的宽度和间距都写死（48 + 16 + 128 + 16 + 48 = 256dp）：320dp 宽的屏幕上也放得下，
+          录制开始和结束时这一行不会跳、不会变宽变窄
+        -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="12dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <!--
+              图标按钮：Material 的图标按钮样式（没有文字），读屏软件读 contentDescription。
+              MaterialButton 会把 inset（四边各 4dp）加到内边距上，所以内边距取 8dp：8 + 4 = 12dp，
+              12 + 24 + 12 正好是按钮的宽高，图标落在圆心上
+            -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_add_sticker"
+                style="?attr/materialIconButtonOutlinedStyle"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:contentDescription="@string/editor_add_sticker"
+                android:padding="8dp"
+                app:icon="@drawable/ic_add"
+                app:iconSize="24dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_record"
+                android:layout_width="128dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="@string/camera_record" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_switch_camera"
+                style="?attr/materialIconButtonOutlinedStyle"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:contentDescription="@string/camera_switch"
+                android:padding="8dp"
+                app:icon="@drawable/ic_switch_camera"
+                app:iconSize="24dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- 录后补画时的「处理中」覆盖层：进度 + 取消 -->
+    <include
+        android:id="@+id/overlay_camera"
+        layout="@layout/overlay_processing"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</FrameLayout>
